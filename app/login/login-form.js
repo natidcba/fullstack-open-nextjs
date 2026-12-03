@@ -1,17 +1,26 @@
 "use client";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
+import { useNotification } from "../../components/notification-provider";
 
 export default function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { notify } = useNotification();
   async function submit(event) {
-    event.preventDefault(); setLoading(true); setError("");
+    event.preventDefault();
+    setLoading(true);
+    setError("");
     const data = new FormData(event.currentTarget);
     const result = await signIn("credentials", { username: data.get("username"), password: data.get("password"), redirect: false });
     setLoading(false);
-    if (result?.error) setError("Invalid username or password.");
-    else window.location.assign("/");
+    if (result?.error) {
+      setError("Invalid username or password.");
+      notify("Login failed. Check your username and password.");
+    } else {
+      notify("Welcome back!");
+      window.location.assign("/");
+    }
   }
   return <form onSubmit={submit} className="blog-form">
     {error && <p className="form-error" data-testid="error-message" role="alert">{error}</p>}
