@@ -1,42 +1,47 @@
 # Exercise-by-exercise progress
 
-This checklist separates implementation from verification. The repository contains the application work for Exercises 1–25, but the full Playwright suite has not passed yet.
+The application work for Exercises 1–25 is present in this repository. The official course Playwright suite is included and the latest GitHub Actions run completed with **28/28 tests passing**. The table distinguishes automated coverage from requirements that still need manual review.
 
 | Exercise | Requirement | Implementation status | Verification |
 |---|---|---|---|
-| 1 | Blog list and navigation | Implemented | Pending E2E |
-| 2 | New blog form, Server Action, redirect, revalidation | Implemented | Pending E2E |
-| 3 | Dynamic blog detail page | Implemented at `/blogs/[id]` | Pending E2E |
-| 4 | Like action | Implemented with database increment | Pending E2E |
-| 5 | Sort by likes descending | Implemented in database query | Pending E2E |
-| 6 | URL-based title search | Implemented with `/blogs?filter=...` | Pending E2E |
-| 7 | Vercel deployment | Project linked and deployed; production build compiled | Latest redeployment status to confirm |
-| 8 | PostgreSQL and Drizzle blogs table | Schema and migration applied to Neon production and test branch | Tables verified |
-| 9 | Users table, blog owner relation, users list | Implemented; schema migrated | Pending E2E |
-| 10 | Username-based user page | Implemented at `/users/[username]` | Pending E2E |
-| 11 | Login with hashed passwords | NextAuth credentials and bcrypt verification implemented | Pending E2E |
-| 12 | User registration | Registration Server Action implemented | Pending E2E |
-| 13 | Blog form validation | Server Action validation implemented | Pending E2E |
-| 14 | Preserve form values after validation errors | Implemented | Pending E2E |
-| 15 | Registration validation | Implemented, including duplicate username handling | Pending E2E |
-| 16 | Notifications with context and auto-dismiss | Implemented | Pending E2E |
-| 17 | Application styling | Tailwind and responsive styles implemented | Production build compiled |
-| 18 | Protected profile and API token | Protected `/me` page and token generation implemented | Pending E2E |
-| 19 | Bearer-token profile API | `GET /api/me` implemented | Pending E2E |
-| 20 | Reading list | Schema and actions implemented | Pending E2E |
-| 21 | Read/unread reading list | Mark-as-read action and separate sections implemented | Pending E2E |
-| 22 | Markdown/MDX homepage | MDX configured and homepage content added | Production build compiled |
-| 23 | Test reset and user-creation APIs | Non-production-only endpoints implemented | Pending E2E |
-| 24 | Official Playwright tests and GitHub Actions | Test suite and CI workflow configured; CI now needs only `DATABASE_URL` | Pending test run |
-| 25 | Public submission repository | Public GitHub repository available | Final course submission not confirmed |
+| 1 | Blog list and navigation | Implemented | Navigation and pages covered by E2E |
+| 2 | New blog form and Server Action | Implemented | Blog creation covered by E2E |
+| 3 | Dynamic blog detail page | Implemented at `/blogs/[id]` | Detail view covered by E2E |
+| 4 | Like action | Implemented | Like count covered; clicking like should be manually rechecked |
+| 5 | Sort blogs by likes | Implemented | Not directly asserted by current E2E suite |
+| 6 | URL-based title search | Implemented at `/blogs?filter=...` | Filtering covered by E2E |
+| 7 | Deploy to Vercel | Deployed | Production READY; live smoke checks passed |
+| 8 | PostgreSQL and Drizzle blogs table | Implemented; production and isolated test tables verified | App E2E passed; CI schema-push log contains a primary-key message to review before future schema changes |
+| 9 | Users table, blog owner relation, users list | Implemented | User creation and users navigation covered |
+| 10 | Username-based user page | Implemented at `/users/[username]` | Not directly asserted by current E2E suite |
+| 11 | Login | NextAuth credentials and bcrypt verification | Login and invalid credentials covered |
+| 12 | Registration | Registration Server Action | Registration covered |
+| 13 | Blog form validation | Server-side validation implemented | Not every validation case directly asserted |
+| 14 | Preserve form values after errors | Implemented | Manual recheck recommended |
+| 15 | Registration validation | Implemented, including duplicate username handling | Short username and mismatched password covered |
+| 16 | Notification context and auto-dismiss | Implemented | Notification visibility covered |
+| 17 | Application styling | Tailwind and responsive styles | Production build passed |
+| 18 | Protected profile and API token | Implemented at `/me` | Profile and token generation covered |
+| 19 | Bearer-token profile API | Implemented at `GET /api/me` | Manual API-token request recommended |
+| 20 | Reading list | Implemented | Add/list behavior covered |
+| 21 | Read/unread reading list | Implemented | Mark-as-read behavior covered |
+| 22 | Markdown/MDX homepage | Implemented | Live homepage returned HTTP 200 |
+| 23 | Test reset and user-creation APIs | Implemented; production guarded | Exercised by E2E setup |
+| 24 | Official Playwright tests and GitHub Actions | Official course tests installed | **28/28 passed** |
+| 25 | Public submission repository | Public GitHub repository | Ready to submit |
 
 ## External setup and verification
 
-- Neon production project: created; `users`, `blogs`, and `reading_list` tables verified.
-- Neon test branch: `github-actions-test`, created separately so automated reset tests do not touch production data; schema applied.
-- Vercel: `DATABASE_URL`, `NEXTAUTH_SECRET`, and `NEXTAUTH_URL` configured for production, preview, and development.
-- GitHub build workflow: successful on the current main commit.
-- GitHub Actions E2E workflow: add one repository secret named `DATABASE_URL` with the connection string for the Neon `github-actions-test` branch, then rerun the workflow.
-- The E2E workflow generates a temporary `NEXTAUTH_SECRET` and uses `http://localhost:3000` for `NEXTAUTH_URL`.
-- Do not use the production database for E2E tests because the reset endpoint clears test data.
-- Do not mark the exercise suite as passed until Playwright completes successfully.
+- Neon production project and isolated `github-actions-test` branch are configured.
+- The test branch is separate from production because the reset endpoint clears test data.
+- Vercel environment variables are configured for production, preview, and development.
+- GitHub Actions `DATABASE_URL` repository secret is configured for the isolated test branch.
+- The latest Next.js validation/build workflow passed.
+- The latest official Playwright run passed all 28 tests.
+- Production deployment is READY; live smoke checks passed for the homepage, blogs, users, login, and registration routes.
+- A PostgreSQL primary-key message appears in the Drizzle schema-push output even though the CI job completes successfully and all Playwright tests pass. Review that message before making future schema changes.
+- Exercise 25 still requires you to submit the public repository URL through the course submission page. Automated checks cannot submit the course assignment on your behalf.
+
+## Submission
+
+Repository: https://github.com/natidcba/fullstack-open-nextjs
