@@ -23,11 +23,11 @@ Implementation is still being completed and has not yet been runtime-tested. Do 
 2. Copy `.env.example` to `.env.local`.
 3. Create a PostgreSQL database and set its connection string as `DATABASE_URL`.
 4. Set a long random `NEXTAUTH_SECRET`.
-5. Install dependencies and synchronize the schema:
+5. Install dependencies and apply the Drizzle migration:
 
 ```bash
 npm install
-npx drizzle-kit push
+npm run db:migrate
 npm run dev
 ```
 
