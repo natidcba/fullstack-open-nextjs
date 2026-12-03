@@ -18,12 +18,12 @@ export default async function RootLayout({ children }) {
           <nav className="navigation" aria-label="Main navigation">
             <Link className="brand" href="/">Blogspace</Link>
             <div className="nav-links">
-              <Link href="/">Home</Link><Link href="/blogs">Blogs</Link><Link href="/users">Users</Link>
-              {session?.user ? <><Link href="/me">Me</Link><LogoutButton /></> : <><Link href="/login">Login</Link><Link href="/register">Register</Link></>}
+              <Link href="/">home</Link><Link href="/blogs">blogs</Link><Link href="/users">users</Link>
+              {session?.user ? <><Link href="/me">me</Link><LogoutButton /></> : <><Link href="/login">login</Link><Link href="/register">register</Link></>}
             </div>
           </nav>
         </header>
-        <main className="container">{children}</main>
+        {session?.user && <div className="notification" data-testid="notification">You are signed in as {session.user.name}.</div>}<main className="container">{children}</main>
         <footer className="site-footer"><p>Full Stack Open · Next.js exercises</p></footer>
       </body>
     </html>
