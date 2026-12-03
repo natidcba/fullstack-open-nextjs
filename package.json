@@ -27,6 +27,8 @@
     "eslint": "8.57.1",
     "eslint-config-next": "14.2.15",
     "drizzle-kit": "^0.30.4",
-    "tsx": "^4.19.2"
+    "tsx": "^4.19.2",
+    "@playwright/test": "^1.49.1",
+    "dotenv": "^16.4.7"
   }
 }
