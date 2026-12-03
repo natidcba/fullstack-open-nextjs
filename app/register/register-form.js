@@ -1,11 +1,11 @@
 "use client";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { registerAction } from "./actions";
 
 const initialState = { errors: {}, values: { username: "", name: "" } };
 
 export default function RegisterForm() {
-  const [state, formAction] = useFormState(registerAction, initialState);
+  const [state, formAction] = useActionState(registerAction, initialState);
   return <form action={formAction} className="blog-form">
     <label htmlFor="username">Username</label>
     <input id="username" name="username" required minLength={4} defaultValue={state.values?.username ?? ""} />
