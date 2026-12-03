@@ -1,11 +1,17 @@
 "use client";
-import { useActionState } from "react";
+import { useEffect, useActionState } from "react";
 import { createBlogAction } from "../actions";
+import { useNotification } from "../../../components/notification-provider";
 
 const initialState = { errors: {}, values: { title: "", author: "", url: "" } };
 
 export default function BlogForm() {
   const [state, formAction] = useActionState(createBlogAction, initialState);
+  const { notify } = useNotification();
+  useEffect(() => {
+    if (Object.keys(state.errors ?? {}).length) notify("Please correct the highlighted blog fields.");
+  }, [state.errors, notify]);
+
   return <form action={formAction} className="blog-form">
     <label htmlFor="title">Title</label>
     <input id="title" name="title" required defaultValue={state.values?.title ?? ""} />
