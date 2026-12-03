@@ -5,8 +5,9 @@ import { getDb } from "../../../db";
 import { users } from "../../../db/schema";
 
 export default async function UserPage({ params }) {
+  const { username } = await params;
   const user = await getDb().query.users.findFirst({
-    where: eq(users.username, params.username),
+    where: eq(users.username, username),
     with: { blogs: true },
   });
   if (!user) notFound();
