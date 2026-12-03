@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getBlogs } from "../../lib/blogs";
 export const metadata = { title: "Blogs | Blogspace" };
 export default async function BlogsPage({ searchParams }) {
-  const filter = String(searchParams?.filter ?? "").trim();
+  const params = await searchParams;
+  const filter = String(params?.filter ?? "").trim();
   const blogs = await getBlogs(filter);
   return <section><div className="page-heading"><p className="eyebrow">THE COLLECTION</p><h1>Blog list</h1>
     <p className="muted">A collection of articles worth reading.</p>
