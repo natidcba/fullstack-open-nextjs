@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
-import { sql } from "drizzle-orm";
 import { getDb } from "../../../../db";
+import { blogs, readingList, users } from "../../../../db/schema";
 
 export async function DELETE() {
   if (process.env.NODE_ENV === "production") {
-    return NextResponse.json({ error: "This endpoint is not available in production" }, { status: 403 });
+    return NextResponse.json(
+      { error: "This endpoint is not available in production" },
+      { status: 403 },
+    );
   }
-  await getDb().execute(sql`TRUNCATE TABLE reading_list, blogs, users RESTART IDENTITY CASCADE`);
+
+  // Delete child records first so foreign-key constraints are respected.
+  const db = getDb();
+  await db.delete(readingList);
+  await db.delete(blogs);
+  await db.delete(users);
+
   return NextResponse.json({ message: "Database reset" });
 }
