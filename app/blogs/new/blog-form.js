@@ -1,11 +1,11 @@
 "use client";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { createBlogAction } from "../actions";
 
 const initialState = { errors: {}, values: { title: "", author: "", url: "" } };
 
 export default function BlogForm() {
-  const [state, formAction] = useFormState(createBlogAction, initialState);
+  const [state, formAction] = useActionState(createBlogAction, initialState);
   return <form action={formAction} className="blog-form">
     <label htmlFor="title">Title</label>
     <input id="title" name="title" required minLength={5} defaultValue={state.values?.title ?? ""} />
