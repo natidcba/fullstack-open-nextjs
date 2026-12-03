@@ -16,5 +16,5 @@ export async function registerAction(formData) {
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.username, username)).limit(1);
   if (existing) redirect("/register?error=exists");
   await db.insert(users).values({ username, name, passwordHash: await hash(password, 10) });
-  redirect("/login?registered=1");
+  redirect("/login");
 }
