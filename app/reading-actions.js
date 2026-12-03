@@ -29,3 +29,11 @@ export async function markAsReadAction(formData) {
     .where(and(eq(readingList.id, id), eq(readingList.userId, userId)));
   revalidatePath("/me");
 }
+
+export async function generateApiTokenAction() {
+  const userId = await currentUser();
+  const { randomUUID } = await import("crypto");
+  const { users } = await import("../db/schema");
+  await getDb().update(users).set({ token: randomUUID() }).where((await import("drizzle-orm")).eq(users.id, userId));
+  revalidatePath("/me");
+}
