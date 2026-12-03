@@ -12,7 +12,7 @@ export default async function BlogsPage({ searchParams }) {
       <button className="button" data-testid="search-button" type="submit">Search</button>{filter && <Link href="/blogs">Clear</Link>}
     </form><Link className="button" href="/blogs/new">Add a blog</Link></div></div>
     {blogs.length === 0 ? <p className="empty-state">No blogs match “{filter}”.</p> :
-      <ul className="blog-list" data-testid="blogs-list">{blogs.map((blog) => <li className="blog-card" key={blog.id}>
+      <ul className="blog-list grid gap-4" data-testid="blogs-list">{blogs.map((blog) => <li className="blog-card rounded-2xl border border-slate-200 bg-white p-6" key={blog.id}>
         <div className="blog-card-heading"><h2><Link href={`/blogs/${blog.id}`}>{blog.title}</Link></h2><span className="likes">{blog.likes} likes</span></div>
         <p className="muted">By {blog.author}</p><Link href={`/blogs/${blog.id}`}>View blog details →</Link>
       </li>)}</ul>}
