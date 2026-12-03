@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../lib/auth";
+import LogoutButton from "./logout-button";
 import "./globals.css";
 
 export const metadata = {
@@ -6,7 +9,8 @@ export const metadata = {
   description: "A blog application built with Next.js for Full Stack Open.",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const session = await getServerSession(authOptions);
   return (
     <html lang="en">
       <body>
@@ -14,16 +18,13 @@ export default function RootLayout({ children }) {
           <nav className="navigation" aria-label="Main navigation">
             <Link className="brand" href="/">Blogspace</Link>
             <div className="nav-links">
-              <Link href="/">Home</Link>
-              <Link href="/blogs">Blogs</Link>
-              <Link href="/users">Users</Link>
+              <Link href="/">Home</Link><Link href="/blogs">Blogs</Link><Link href="/users">Users</Link>
+              {session?.user ? <><Link href="/me">Me</Link><LogoutButton /></> : <><Link href="/login">Login</Link><Link href="/register">Register</Link></>}
             </div>
           </nav>
         </header>
         <main className="container">{children}</main>
-        <footer className="site-footer">
-          <p>Full Stack Open · Next.js exercises</p>
-        </footer>
+        <footer className="site-footer"><p>Full Stack Open · Next.js exercises</p></footer>
       </body>
     </html>
   );
