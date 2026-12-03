@@ -18,7 +18,7 @@ export default async function BlogPage({ params }) {
     const [entry] = await getDb().select().from(readingList).where(and(eq(readingList.userId, Number(session.user.id)), eq(readingList.blogId, blog.id))).limit(1);
     alreadySaved = Boolean(entry);
   }
-  return <article className="detail-panel" data-testid="blog-detail">
+  return <article className="detail-panel rounded-2xl border border-slate-200 bg-white p-8" data-testid="blog-detail">
     <p className="eyebrow">BLOG DETAILS</p><h1 data-testid="blog-title">{blog.title}</h1>
     <p className="muted" data-testid="blog-author">By {blog.author}</p>
     <p><a href={blog.url} target="_blank" rel="noreferrer">{blog.url}</a></p>
