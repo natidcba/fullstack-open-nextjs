@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
             <div className="nav-links">
               <Link href="/">Home</Link>
               <Link href="/blogs">Blogs</Link>
+              <Link href="/users">Users</Link>
             </div>
           </nav>
         </header>
