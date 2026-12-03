@@ -7,8 +7,10 @@ import { getDb } from "../../../db";
 import { readingList } from "../../../db/schema";
 import { likeBlogAction } from "../actions";
 import { addToReadingListAction } from "../../reading-actions";
+
 export default async function BlogPage({ params }) {
-  const blog = await getBlog(params.id);
+  const { id } = await params;
+  const blog = await getBlog(id);
   if (!blog) notFound();
   const session = await getServerSession(authOptions);
   let alreadySaved = false;
