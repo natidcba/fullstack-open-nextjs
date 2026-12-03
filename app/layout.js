@@ -15,10 +15,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <header className="site-header">
-          <nav className="navigation" aria-label="Main navigation">
+        <header className="site-header bg-white border-b border-slate-200">
+          <nav className="navigation mx-auto flex items-center justify-between gap-6" aria-label="Main navigation">
             <Link className="brand" href="/">Blogspace</Link>
-            <div className="nav-links">
+            <div className="nav-links flex items-center gap-6">
               <Link href="/">home</Link><Link href="/blogs">blogs</Link><Link href="/users">users</Link>
               {session?.user ? <><Link href="/me">me</Link><LogoutButton /></> : <><Link href="/login">login</Link><Link href="/register">register</Link></>}
             </div>
