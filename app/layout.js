@@ -1,8 +1,9 @@
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata = {
   title: "Blog List | Full Stack Open",
-  description: "A simple blog application built with Next.js.",
+  description: "A blog application built with Next.js for Full Stack Open.",
 };
 
 export default function RootLayout({ children }) {
@@ -11,10 +12,10 @@ export default function RootLayout({ children }) {
       <body>
         <header className="site-header">
           <nav className="navigation" aria-label="Main navigation">
-            <a className="brand" href="/">Blogspace</a>
+            <Link className="brand" href="/">Blogspace</Link>
             <div className="nav-links">
-              <a href="/">Home</a>
-              <a href="/blogs">Blogs</a>
+              <Link href="/">Home</Link>
+              <Link href="/blogs">Blogs</Link>
             </div>
           </nav>
         </header>
