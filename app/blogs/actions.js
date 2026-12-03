@@ -11,7 +11,7 @@ export async function createBlogAction(formData) {
   const title = String(formData.get("title") ?? "").trim();
   const author = String(formData.get("author") ?? "").trim();
   const url = String(formData.get("url") ?? "").trim();
-  if (!title || !author || !url) throw new Error("Title, author, and URL are required.");
+  if ([title, author, url].some((value) => value.length < 5)) throw new Error("Title, author, and URL must contain at least 5 characters.");
   const session = await getServerSession(authOptions);
   const userId = session?.user?.id ? Number(session.user.id) : null;
   const blog = await addBlog({ title, author, url, userId });
