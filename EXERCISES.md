@@ -10,7 +10,7 @@ This checklist tracks implementation separately from runtime verification. A fea
 | 4 | Like action with hidden blog id | Implemented with atomic database increment | Pending |
 | 5 | Sort by likes descending | Implemented in the database query | Pending |
 | 6 | URL-based title search | Implemented with `/blogs?filter=...` and server search params | Pending |
-| 7 | Deploy to Vercel | Vercel project linked to the GitHub repository; first deployment created | Final deployment check pending |
+| 7 | Deploy to Vercel | Vercel project linked; production build reached READY | Database-backed routes still need the Neon connection |
 | 8 | PostgreSQL and Drizzle blogs table | Drizzle schema, config, and initial migration added | Neon connection and migration run pending |
 | 9 | Users table, blog owner foreign key, users list | Implemented | Pending |
 | 10 | Username-based user page with one relational query | Implemented at `/users/[username]` using Drizzle relations | Pending |
