@@ -82,3 +82,16 @@ h1 { margin: 8px 0 12px; font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1
   .container { width: min(100% - 28px, 960px); padding: 36px 0; }
   .blog-card-heading { flex-direction: column; gap: 8px; }
 }
+
+.page-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+.search-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+input { min-width: 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font: inherit; }
+input:focus { outline: 2px solid #b9c8ff; border-color: var(--accent); }
+button { border: 0; cursor: pointer; font: inherit; }
+.form-panel, .detail-panel { max-width: 680px; padding: clamp(24px, 5vw, 42px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.form-panel h1, .detail-panel h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.blog-form { display: grid; gap: 10px; margin-top: 26px; }
+.blog-form label { margin-top: 8px; font-weight: 700; }
+.blog-form button { justify-self: start; margin-top: 14px; }
+.detail-likes { display: inline-block; margin: 12px 0 20px; }
+.empty-state { padding: 28px; background: white; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); }
