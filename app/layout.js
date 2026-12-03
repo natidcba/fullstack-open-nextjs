@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../lib/auth";
 import LogoutButton from "./logout-button";
+import { NotificationProvider } from "../components/notification-provider";
 import "./globals.css";
 
 export const metadata = {
@@ -23,7 +24,7 @@ export default async function RootLayout({ children }) {
             </div>
           </nav>
         </header>
-        {session?.user && <div className="notification" data-testid="notification">You are signed in as {session.user.name}.</div>}<main className="container">{children}</main>
+        <NotificationProvider initialMessage={session?.user ? `Signed in as ${session.user.name}.` : ""}><main className="container">{children}</main></NotificationProvider>
         <footer className="site-footer"><p>Full Stack Open · Next.js exercises</p></footer>
       </body>
     </html>
