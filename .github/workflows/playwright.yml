@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -16,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 22
 
       - name: Install dependencies
         run: npm install
@@ -24,28 +25,20 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Set up environment file
+      - name: Set up isolated test environment
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env.test
-          echo "NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}" >> .env.test
-          echo "NEXTAUTH_URL=${{ secrets.NEXTAUTH_URL }}" >> .env.test
-          echo "NODE_ENV=test" >> .env.test
-
-      - name: Verify environment setup
-        run: |
-          echo "Checking .env.test file:"
-          cat .env.test | sed 's/=.*/=***/' 
-          echo ""
-          echo "DATABASE_URL secret exists: ${{ secrets.DATABASE_URL != '' }}"
-          echo "NEXTAUTH_SECRET secret exists: ${{ secrets.NEXTAUTH_SECRET != '' }}"
-          echo "NEXTAUTH_URL secret exists: ${{ secrets.NEXTAUTH_URL != '' }}"
-          echo ""
-          echo "Checking if DATABASE_URL is loaded from file:"
-          if grep -q "DATABASE_URL=" .env.test; then
-            echo "✓ DATABASE_URL found in .env.test"
-          else
-            echo "✗ DATABASE_URL NOT found in .env.test"
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Missing GitHub Actions secret: DATABASE_URL"
+            exit 1
           fi
+          {
+            printf 'DATABASE_URL=%s\n' "$DATABASE_URL"
+            printf 'NEXTAUTH_SECRET=%s\n' "$(openssl rand -base64 32)"
+            printf 'NEXTAUTH_URL=%s\n' 'http://localhost:3000'
+            printf 'NODE_ENV=test\n'
+          } > .env.test
 
       - name: Run database migrations
         run: NODE_ENV=test npx drizzle-kit push
