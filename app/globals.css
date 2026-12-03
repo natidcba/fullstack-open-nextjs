@@ -95,3 +95,16 @@ button { border: 0; cursor: pointer; font: inherit; }
 .blog-form button { justify-self: start; margin-top: 14px; }
 .detail-likes { display: inline-block; margin: 12px 0 20px; }
 .empty-state { padding: 28px; background: white; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); }
+
+.notification { width: min(100% - 40px, 960px); margin: 18px auto 0; padding: 12px 16px; border: 1px solid #c8d6ff; border-radius: 10px; background: #eef2ff; color: #2445a8; font-weight: 600; }
+.form-error { margin: 0; color: #b42318; font-size: .9rem; }
+.form-success { color: #167647; font-weight: 600; }
+.nav-button { padding: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; }
+.nav-button:hover { color: var(--accent); }
+.inline-form { margin-top: 14px; }
+.secondary-button { background: #344054; }
+.token-panel { margin-top: 32px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.token-panel code { display: block; overflow-wrap: anywhere; margin: 12px 0; padding: 12px; border-radius: 8px; background: #f1f3f7; }
+.mdx-content h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); }
+.mdx-content p { max-width: 640px; color: var(--muted); }
+.mdx-content a { display: inline-block; margin-top: 12px; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: white; font-weight: 700; }
