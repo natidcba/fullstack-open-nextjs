@@ -21,7 +21,10 @@
     "bcryptjs": "^2.4.3",
     "drizzle-orm": "^0.38.3",
     "next-auth": "^4.24.11",
-    "postgres": "^3.4.5"
+    "postgres": "^3.4.5",
+    "@next/mdx": "^14.2.15",
+    "@mdx-js/loader": "^3.1.0",
+    "@mdx-js/react": "^3.1.0"
   },
   "devDependencies": {
     "eslint": "8.57.1",
@@ -29,6 +32,7 @@
     "drizzle-kit": "^0.30.4",
     "tsx": "^4.19.2",
     "@playwright/test": "^1.49.1",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "@types/mdx": "^2.0.13"
   }
 }
