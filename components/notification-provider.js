@@ -1,16 +1,16 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 const NotificationContext = createContext(null);
 
 export function NotificationProvider({ children, initialMessage = "" }) {
   const [notification, setNotification] = useState(initialMessage);
+  const notify = useCallback((message) => setNotification(message), []);
   useEffect(() => {
     if (!notification) return;
     const timeout = window.setTimeout(() => setNotification(""), 4500);
     return () => window.clearTimeout(timeout);
   }, [notification]);
-  const notify = (message) => setNotification(message);
   return <NotificationContext.Provider value={{ notify }}>
     {notification && <div className="notification" role="status" data-testid="notification">{notification}</div>}
     {children}
